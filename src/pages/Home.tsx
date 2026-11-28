@@ -371,18 +371,37 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          <div ref={reviewsGridRef} className="grid md:grid-cols-3 gap-6">
+          <div ref={reviewsGridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {t.reviews.items.map((review, i) => (
-              <Card key={i} hover className="p-6">
-                <div className="flex gap-0.5 mb-4">
-                  {[...Array(review.rating)].map((_, j) => <StarIcon key={j} />)}
-                </div>
-                <p className="text-text-muted text-body-default font-inter italic mb-4">"{review.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-surface-high flex items-center justify-center">
-                    <span className="text-text-muted font-barlow font-bold text-body-sm">{review.name[0]}</span>
+              <Card key={i} hover className="p-6 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex gap-0.5">
+                      {[...Array(review.rating)].map((_, j) => <StarIcon key={j} />)}
+                    </div>
+                    {'time' in review && review.time && (
+                      <span className="text-xs text-text-muted font-inter">{review.time}</span>
+                    )}
                   </div>
-                  <span className="text-text-primary font-inter font-semibold text-body-sm">{review.name}</span>
+                  <p className="text-text-muted text-body-default font-inter italic mb-6">"{review.text}"</p>
+                </div>
+                <div className="flex items-center gap-3 pt-4 border-t border-border-subtle/50">
+                  <div className="w-10 h-10 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center flex-shrink-0">
+                    <span className="text-accent font-barlow font-bold text-base">{review.name[0]}</span>
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-text-primary font-inter font-semibold text-body-sm">{review.name}</span>
+                      {'badge' in review && review.badge && (
+                        <span className="text-[10px] uppercase font-barlow tracking-wider px-1.5 py-0.5 rounded bg-surface-high text-accent border border-accent/20">
+                          {review.badge}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs text-text-muted font-inter flex items-center gap-1">
+                      Google Review
+                    </span>
+                  </div>
                 </div>
               </Card>
             ))}

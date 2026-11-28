@@ -244,9 +244,37 @@ export const en = {
     totalReviews: '169',
     googleReviews: 'Google Reviews',
     items: [
-      { name: 'Maria G.', rating: 5, text: '[REVIEW TEXT]' },
-      { name: 'Carlos R.', rating: 5, text: '[REVIEW TEXT]' },
-      { name: 'Jasmine T.', rating: 5, text: '[REVIEW TEXT]' },
+      {
+        name: 'Maria Solis',
+        rating: 5,
+        time: '2 months ago',
+        text: "Excellent gym, great music and amazing trainer. Everything it's put together and stays organized, most definitely recommend, it's open since 4:30 AM !!",
+      },
+      {
+        name: 'Diana',
+        rating: 5,
+        time: '6 months ago',
+        badge: 'Local Guide',
+        text: "Awesome gym! Iramis is super nice and if you have any doubts on anything she's there to help. Great atmosphere and hours. I love this gym.",
+      },
+      {
+        name: 'Francheska Hernandez',
+        rating: 5,
+        time: 'a year ago',
+        text: "I've been coming to this gym for a few months now and I'm really impressed! The equipment is always clean and well-maintained, and there's plenty of space even during peak hours. The trainers are super knowledgeable and motivating.",
+      },
+      {
+        name: 'Joseph Garcia',
+        rating: 5,
+        time: '8 months ago',
+        text: "Went in looking for new gym, signed up same day. Thanks Roxane, you were great",
+      },
+      {
+        name: 'Enrique Mackay',
+        rating: 5,
+        time: '5 years ago',
+        text: "Excellent place to workout the music is great and coaching is Amazing…",
+      },
     ],
   },
   // Footer

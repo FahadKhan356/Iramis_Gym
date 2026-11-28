@@ -244,9 +244,37 @@ export const es = {
     totalReviews: '169',
     googleReviews: 'Reseñas de Google',
     items: [
-      { name: 'Maria G.', rating: 5, text: '[REVIEW TEXT]' },
-      { name: 'Carlos R.', rating: 5, text: '[REVIEW TEXT]' },
-      { name: 'Jasmine T.', rating: 5, text: '[REVIEW TEXT]' },
+      {
+        name: 'Maria Solis',
+        rating: 5,
+        time: 'Hace 2 meses',
+        text: "Excelente gimnasio, excelente música y un entrenador increíble. Todo está en su lugar y se mantiene organizado, definitivamente lo recomiendo, ¡abierto desde las 4:30 AM!",
+      },
+      {
+        name: 'Diana',
+        rating: 5,
+        time: 'Hace 6 meses',
+        badge: 'Guía Local',
+        text: "¡Excelente gimnasio! Iramis es súper agradable y si tienes alguna duda en lo que sea te ayuda. Gran ambiente y horarios. Me encanta este gym.",
+      },
+      {
+        name: 'Francheska Hernandez',
+        rating: 5,
+        time: 'Hace 1 año',
+        text: "¡Llevo unos meses viniendo a este gimnasio y estoy realmente impresionada! El equipo siempre está limpio y bien cuidado, y hay mucho espacio incluso en horas pico. Los entrenadores son súper motivadores.",
+      },
+      {
+        name: 'Joseph Garcia',
+        rating: 5,
+        time: 'Hace 8 meses',
+        text: "Fui buscando un gimnasio nuevo y me inscribí el mismo día. Gracias Roxane, fuiste genial.",
+      },
+      {
+        name: 'Enrique Mackay',
+        rating: 5,
+        time: 'Hace 5 años',
+        text: "Excelente lugar para entrenar, la música es genial y el entrenamiento es increíble…",
+      },
     ],
   },
   // Footer
