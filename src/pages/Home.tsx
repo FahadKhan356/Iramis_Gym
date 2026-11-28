@@ -323,9 +323,9 @@ export const Home: React.FC = () => {
 
           <div ref={plansGridRef} className="grid md:grid-cols-3 gap-6 mb-10">
             {[
-              { name: t.membership.plans.basic.name, features: t.membership.plans.basic.features, featured: false },
-              { name: t.membership.plans.barbell.name, features: t.membership.plans.barbell.features, featured: true },
-              { name: t.membership.plans.elite.name, features: t.membership.plans.elite.features, featured: false },
+              { name: t.membership.plans.basic.name, price: t.membership.plans.basic.price, features: t.membership.plans.basic.features, featured: false },
+              { name: t.membership.plans.barbell.name, price: t.membership.plans.barbell.price, features: t.membership.plans.barbell.features, featured: true },
+              { name: t.membership.plans.elite.name, price: t.membership.plans.elite.price, features: t.membership.plans.elite.features, featured: false },
             ].map((plan) => (
               <Card key={plan.name} hover accent={plan.featured} className="p-6 relative">
                 {plan.featured && (
@@ -335,7 +335,7 @@ export const Home: React.FC = () => {
                 )}
                 <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-3">{plan.name}</h3>
                 <div className="mb-4">
-                  <span className="font-barlow font-bold text-metric-numeral text-accent">[PRICE]</span>
+                  <span className="font-barlow font-bold text-metric-numeral text-accent">{plan.price}</span>
                   <span className="text-text-muted text-body-default font-inter">{t.membership.perMonth}</span>
                 </div>
                 <ul className="space-y-2 mb-6 text-left">

@@ -79,7 +79,7 @@ export const es = {
     plans: {
       basic: {
         name: 'Acceso Libre al Gym',
-        price: '[PRICE]',
+        price: '$39',
         features: [
           'Acceso completo al piso del gym',
           'Acceso a vestidores',
@@ -89,7 +89,7 @@ export const es = {
       },
       barbell: {
         name: 'Club Barbell',
-        price: '[PRICE]',
+        price: '$59',
         features: [
           'Todo en Acceso Libre',
           'Clases grupales ilimitadas',
@@ -100,7 +100,7 @@ export const es = {
       },
       elite: {
         name: 'Elite',
-        price: '[PRICE]',
+        price: '$119',
         features: [
           'Todo en Club Barbell',
           'Sesiones de Entrenamiento Personal',
