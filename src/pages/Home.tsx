@@ -327,25 +327,27 @@ export const Home: React.FC = () => {
               { name: t.membership.plans.barbell.name, price: t.membership.plans.barbell.price, features: t.membership.plans.barbell.features, featured: true },
               { name: t.membership.plans.elite.name, price: t.membership.plans.elite.price, features: t.membership.plans.elite.features, featured: false },
             ].map((plan) => (
-              <Card key={plan.name} hover accent={plan.featured} className="p-6 relative">
+              <div key={plan.name} className="relative">
                 {plan.featured && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <Badge variant="orange">{t.membership.mostPopular}</Badge>
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
+                    <Badge variant="orange" className="bg-canvas shadow-md">{t.membership.mostPopular}</Badge>
                   </div>
                 )}
-                <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-3">{plan.name}</h3>
-                <div className="mb-4">
-                  <span className="font-barlow font-bold text-metric-numeral text-accent">{plan.price}</span>
-                  <span className="text-text-muted text-body-default font-inter">{t.membership.perMonth}</span>
-                </div>
-                <ul className="space-y-2 mb-6 text-left">
-                  {plan.features.slice(0, 3).map((f, i) => (
-                    <li key={i} className="flex items-center gap-2 text-text-muted text-body-sm font-inter">
-                      <CheckIcon /> {f}
-                    </li>
-                  ))}
-                </ul>
-              </Card>
+                <Card hover accent={plan.featured} className="p-6 pt-8 h-full">
+                  <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-3">{plan.name}</h3>
+                  <div className="mb-4">
+                    <span className="font-barlow font-bold text-metric-numeral text-accent">{plan.price}</span>
+                    <span className="text-text-muted text-body-default font-inter">{t.membership.perMonth}</span>
+                  </div>
+                  <ul className="space-y-2 mb-6 text-left">
+                    {plan.features.slice(0, 3).map((f, i) => (
+                      <li key={i} className="flex items-center gap-2 text-text-muted text-body-sm font-inter">
+                        <CheckIcon /> {f}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </div>
             ))}
           </div>
 

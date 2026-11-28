@@ -150,16 +150,17 @@ export const Classes: React.FC = () => {
                 const isReserved = reservedIds.has(cls.id);
                 const isFeatured = cls.isFeatured;
                 return (
-                  <Card
-                    key={cls.id}
-                    accent={isFeatured}
-                    className={`class-card-item p-6 relative ${isFeatured ? 'animate-pulse-accent' : ''}`}
-                  >
+                  <div key={cls.id} className="class-card-item relative">
                     {isFeatured && (
-                      <div className="absolute -top-3 left-6">
-                        <Badge variant="orange">FEATURED</Badge>
+                      <div className="absolute -top-3.5 left-6 z-20">
+                        <Badge variant="orange" className="bg-canvas shadow-md">FEATURED</Badge>
                       </div>
                     )}
+                    <Card
+                      accent={isFeatured}
+                      hover
+                      className={`p-6 h-full ${isFeatured ? 'animate-pulse-accent pt-7' : ''}`}
+                    >
                     {/* Type badge */}
                     <div className="flex items-start justify-between mb-4">
                       <Badge variant={typeColor(cls.type) as 'orange' | 'green' | 'muted'}>
@@ -205,7 +206,8 @@ export const Classes: React.FC = () => {
                         </span>
                       ) : t.classes.classCard.reserve}
                     </Button>
-                  </Card>
+                    </Card>
+                  </div>
                 );
               })}
             </div>
