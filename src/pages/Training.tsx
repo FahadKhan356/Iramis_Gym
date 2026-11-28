@@ -1,9 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useI18n } from '../i18n/I18nContext';
 import { SectionTitle } from '../components/SectionTitle';
 import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
+import { useStagger } from '../motion/useStagger';
+import { ease, prefersReducedMotion } from '../motion/tokens';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5">
@@ -16,6 +22,41 @@ export const Training: React.FC = () => {
   const [form, setForm] = useState({ name: '', email: '', phone: '', goal: '', message: '' });
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const benefitsRef = useStagger<HTMLDivElement>({ stagger: 0.1 });
+  const howSectionRef = useRef<HTMLElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const formCardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = howSectionRef.current;
+    const bar = progressBarRef.current;
+    if (!section || !bar || prefersReducedMotion()) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      const steps = gsap.utils.toArray<HTMLElement>('.how-step');
+      gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
+      gsap.set(steps, { opacity: 0.35, y: 16 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 15%',
+          end: '+=450',
+          pin: true,
+          scrub: 0.6,
+        },
+      });
+      tl.to(bar, { scaleX: 1, ease: 'none', duration: 1 }, 0);
+      steps.forEach((step, idx) => {
+        tl.to(step, { opacity: 1, y: 0, duration: 0.25, ease: ease.out }, idx * 0.3);
+      });
+    });
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -28,7 +69,15 @@ export const Training: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) setSuccess(true);
+    if (validate()) {
+      setSuccess(true);
+    } else if (formCardRef.current && !prefersReducedMotion()) {
+      gsap.fromTo(
+        formCardRef.current,
+        { x: -8 },
+        { x: 0, duration: 0.35, ease: 'elastic.out(1, 0.3)' }
+      );
+    }
   };
 
   return (
@@ -58,7 +107,7 @@ export const Training: React.FC = () => {
       {/* Benefits */}
       <section className="section-pad">
         <div className="container-max">
-          <div className="grid md:grid-cols-3 gap-6">
+          <div ref={benefitsRef} className="grid md:grid-cols-3 gap-6">
             {[
               { icon: '🎯', title: 'Goal-Focused', desc: 'Every program is built around your specific goals — weight loss, muscle gain, endurance, or sport performance.' },
               { icon: '📋', title: 'Custom Program', desc: 'No cookie-cutter workouts. Your trainer writes a plan exclusively for your body and schedule.' },
@@ -74,15 +123,18 @@ export const Training: React.FC = () => {
         </div>
       </section>
 
-      {/* How It Works — 3-step pinned horizontal scroll area (placeholder for GSAP) */}
-      <section className="section-pad bg-surface-lowest" id="how-it-works">
+      {/* How It Works — 3-step pinned horizontal progress */}
+      <section ref={howSectionRef} className="section-pad bg-surface-lowest" id="how-it-works">
         <div className="container-max">
-          <SectionTitle subtitle="Simple and Effective" className="mb-12">
+          <SectionTitle subtitle="Simple and Effective" className="mb-8">
             {t.training.howItWorks}
           </SectionTitle>
+          <div className="hidden md:block w-full h-1 bg-border-subtle rounded-full overflow-hidden mb-10">
+            <div ref={progressBarRef} className="h-full bg-accent origin-left" />
+          </div>
           <div className="grid md:grid-cols-3 gap-8">
             {t.training.steps.map((step, i) => (
-              <div key={step.num} className="relative">
+              <div key={step.num} className="how-step relative">
                 {i < t.training.steps.length - 1 && (
                   <div className="hidden md:block absolute top-10 left-full w-8 h-px bg-border-subtle -translate-y-1/2 z-10" />
                 )}
@@ -147,7 +199,7 @@ export const Training: React.FC = () => {
 
       {/* Request Form */}
       <section className="section-pad bg-surface-lowest" id="request">
-        <div className="container-max max-w-2xl mx-auto">
+        <div ref={formCardRef} className="container-max max-w-2xl mx-auto">
           <Card className="p-8 md:p-12">
             {success ? (
               <div className="text-center py-8">

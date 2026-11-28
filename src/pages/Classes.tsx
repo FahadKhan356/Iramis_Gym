@@ -1,10 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useLayoutEffect } from 'react';
+import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
 import { useI18n } from '../i18n/I18nContext';
 import { SectionTitle } from '../components/SectionTitle';
 import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { classesData } from '../data/mockData';
+import { dur, ease, prefersReducedMotion } from '../motion/tokens';
+
+gsap.registerPlugin(Flip);
 
 type DayFilter = 'all' | 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 type TypeFilter = 'all' | 'aerobics' | 'personal-training' | 'boot-camp';
@@ -20,6 +25,27 @@ export const Classes: React.FC = () => {
   const [dayFilter, setDayFilter] = useState<DayFilter>('all');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
   const [reservedIds, setReservedIds] = useState<Set<string>>(new Set());
+  const gridRef = useRef<HTMLDivElement>(null);
+  const flipStateRef = useRef<Flip.FlipState | null>(null);
+
+  const captureFlipState = () => {
+    if (gridRef.current && !prefersReducedMotion()) {
+      flipStateRef.current = Flip.getState(gridRef.current.querySelectorAll('.class-card-item'));
+    }
+  };
+
+  useLayoutEffect(() => {
+    if (!flipStateRef.current) return;
+    Flip.from(flipStateRef.current, {
+      duration: dur.base,
+      ease: ease.out,
+      stagger: 0.04,
+      scale: true,
+      onEnter: (elements) => gsap.fromTo(elements, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: dur.fast }),
+      onLeave: (elements) => gsap.to(elements, { opacity: 0, scale: 0.92, duration: dur.fast }),
+    });
+    flipStateRef.current = null;
+  }, [dayFilter, typeFilter]);
 
   const days: { key: DayFilter; label: string }[] = [
     { key: 'all', label: t.classes.filterAll },
@@ -74,7 +100,7 @@ export const Classes: React.FC = () => {
             {days.map(d => (
               <button
                 key={d.key}
-                onClick={() => setDayFilter(d.key)}
+                onClick={() => { captureFlipState(); setDayFilter(d.key); }}
                 className={`px-4 py-2 rounded-full text-body-sm font-inter font-medium transition-all duration-150 ${
                   dayFilter === d.key
                     ? 'bg-accent text-text-primary'
@@ -89,7 +115,7 @@ export const Classes: React.FC = () => {
             {types.map(tp => (
               <button
                 key={tp.key}
-                onClick={() => setTypeFilter(tp.key)}
+                onClick={() => { captureFlipState(); setTypeFilter(tp.key); }}
                 className={`px-4 py-2 rounded-full text-body-sm font-inter font-medium transition-all duration-150 ${
                   typeFilter === tp.key
                     ? 'bg-accent text-text-primary'
@@ -119,7 +145,7 @@ export const Classes: React.FC = () => {
               </button>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map(cls => {
                 const isReserved = reservedIds.has(cls.id);
                 const isFeatured = cls.isFeatured;
@@ -127,7 +153,7 @@ export const Classes: React.FC = () => {
                   <Card
                     key={cls.id}
                     accent={isFeatured}
-                    className={`p-6 relative ${isFeatured ? 'animate-pulse-accent' : ''}`}
+                    className={`class-card-item p-6 relative ${isFeatured ? 'animate-pulse-accent' : ''}`}
                   >
                     {isFeatured && (
                       <div className="absolute -top-3 left-6">

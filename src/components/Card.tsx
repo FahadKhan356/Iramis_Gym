@@ -1,4 +1,5 @@
 import React from 'react';
+import { useCardTilt } from '../motion/useCardTilt';
 
 interface CardProps {
   children: React.ReactNode;
@@ -15,8 +16,11 @@ export const Card: React.FC<CardProps> = ({
   hover = false,
   accent = false,
 }) => {
+  const tiltRef = useCardTilt<HTMLDivElement>(hover, 4);
+
   return (
     <div
+      ref={hover ? tiltRef : undefined}
       onClick={onClick}
       className={`
         bg-card border rounded-lg

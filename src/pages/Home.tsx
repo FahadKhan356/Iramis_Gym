@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { useI18n } from '../i18n/I18nContext';
 import { Badge } from '../components/Badge';
 import { SectionTitle } from '../components/SectionTitle';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
+import { useStagger } from '../motion/useStagger';
+import { useCountUp } from '../motion/useCountUp';
+import { ease, dur, prefersReducedMotion } from '../motion/tokens';
+
+gsap.registerPlugin(useGSAP);
 
 const StarIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF5A1F" stroke="none">
@@ -21,6 +28,35 @@ const CheckIcon = () => (
 export const Home: React.FC = () => {
   const { t } = useI18n();
   const [reservedBootCamp, setReservedBootCamp] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const classesGridRef = useStagger<HTMLDivElement>({ stagger: 0.1 });
+  const plansGridRef = useStagger<HTMLDivElement>({ stagger: 0.1 });
+  const reviewsGridRef = useStagger<HTMLDivElement>({ stagger: 0.1 });
+  const ratingCountRef = useCountUp<HTMLDivElement>({ end: 4.9, decimals: 1 });
+  const reviewsCountRef = useCountUp<HTMLDivElement>({ end: 169, decimals: 0, suffix: '+' });
+
+  useGSAP(() => {
+    const reduced = prefersReducedMotion();
+    const lines = gsap.utils.toArray<HTMLElement>('.hero-line');
+    const staggers = gsap.utils.toArray<HTMLElement>('.hero-stagger');
+
+    if (reduced) {
+      gsap.fromTo([...lines, ...staggers], { opacity: 0 }, { opacity: 1, duration: dur.fast });
+      return;
+    }
+
+    const tl = gsap.timeline({ defaults: { ease: ease.out } });
+    tl.fromTo(
+      lines,
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: dur.slow, stagger: 0.12 }
+    ).fromTo(
+      staggers,
+      { opacity: 0, y: 24 },
+      { opacity: 1, y: 0, duration: dur.base, stagger: 0.08 },
+      '-=0.45'
+    );
+  }, { scope: heroRef });
 
   return (
     <div className="bg-canvas">
@@ -44,10 +80,10 @@ export const Home: React.FC = () => {
           <div className="absolute right-40 top-1/3 w-32 h-32 rounded-full bg-primary/10 blur-2xl" />
         </div>
 
-        <div className="container-max relative z-10 pt-28 pb-20">
+        <div ref={heroRef} className="container-max relative z-10 pt-28 pb-20">
           <div className="max-w-3xl">
             {/* Status badges */}
-            <div className="flex flex-wrap items-center gap-3 mb-6">
+            <div className="hero-stagger flex flex-wrap items-center gap-3 mb-6">
               <Badge variant="green" dot>
                 {t.hero.statusOpen} · {t.hero.closesAt}
               </Badge>
@@ -61,27 +97,26 @@ export const Home: React.FC = () => {
             </div>
 
             {/* Tagline */}
-            <p className="font-barlow font-bold uppercase text-label-caps text-accent tracking-[0.2em] mb-4">
+            <p className="hero-stagger font-barlow font-bold uppercase text-label-caps text-accent tracking-[0.2em] mb-4">
               {t.hero.tagline}
             </p>
 
             {/* Headline */}
             <h1 className="font-barlow font-bold uppercase text-display-hero text-text-primary leading-[0.95] tracking-tight mb-6">
               {t.hero.headline.split('\n').map((line, i) => (
-                <React.Fragment key={i}>
+                <span key={i} className="hero-line block">
                   {i === 1 ? <span className="text-gradient-orange">{line}</span> : line}
-                  {i < t.hero.headline.split('\n').length - 1 && <br />}
-                </React.Fragment>
+                </span>
               ))}
             </h1>
 
             {/* Subline */}
-            <p className="text-text-muted text-body-lg font-inter max-w-xl mb-10">
+            <p className="hero-stagger text-text-muted text-body-lg font-inter max-w-xl mb-10">
               {t.hero.subline}
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4">
+            <div className="hero-stagger flex flex-wrap gap-4">
               <Link to="/membership">
                 <Button variant="pill" size="lg">{t.hero.cta1}</Button>
               </Link>
@@ -94,17 +129,19 @@ export const Home: React.FC = () => {
             </div>
 
             {/* Stats row */}
-            <div className="flex flex-wrap gap-8 mt-12 pt-10 border-t border-border-subtle">
-              {[
-                { num: '4.9', label: t.hero.googleRating },
-                { num: '169+', label: t.hero.reviews },
-                { num: '8AM', label: 'Saturday Boot Camp' },
-              ].map(stat => (
-                <div key={stat.label}>
-                  <div className="font-barlow font-bold text-metric-numeral text-accent leading-none">{stat.num}</div>
-                  <div className="text-text-muted text-body-sm font-inter mt-1 uppercase tracking-widest">{stat.label}</div>
-                </div>
-              ))}
+            <div className="hero-stagger flex flex-wrap gap-8 mt-12 pt-10 border-t border-border-subtle">
+              <div>
+                <div ref={ratingCountRef} className="font-barlow font-bold text-metric-numeral text-accent leading-none">4.9</div>
+                <div className="text-text-muted text-body-sm font-inter mt-1 uppercase tracking-widest">{t.hero.googleRating}</div>
+              </div>
+              <div>
+                <div ref={reviewsCountRef} className="font-barlow font-bold text-metric-numeral text-accent leading-none">169+</div>
+                <div className="text-text-muted text-body-sm font-inter mt-1 uppercase tracking-widest">{t.hero.reviews}</div>
+              </div>
+              <div>
+                <div className="font-barlow font-bold text-metric-numeral text-accent leading-none">8AM</div>
+                <div className="text-text-muted text-body-sm font-inter mt-1 uppercase tracking-widest">Saturday Boot Camp</div>
+              </div>
             </div>
           </div>
         </div>
@@ -172,7 +209,7 @@ export const Home: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div ref={classesGridRef} className="grid md:grid-cols-3 gap-6">
             {[
               {
                 type: t.classes.filterAerobics,
@@ -272,7 +309,7 @@ export const Home: React.FC = () => {
             {t.membership.subtitle}
           </p>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
+          <div ref={plansGridRef} className="grid md:grid-cols-3 gap-6 mb-10">
             {[
               { name: t.membership.plans.basic.name, features: t.membership.plans.basic.features, featured: false },
               { name: t.membership.plans.barbell.name, features: t.membership.plans.barbell.features, featured: true },
@@ -320,7 +357,7 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div ref={reviewsGridRef} className="grid md:grid-cols-3 gap-6">
             {t.reviews.items.map((review, i) => (
               <Card key={i} className="p-6">
                 <div className="flex gap-0.5 mb-4">

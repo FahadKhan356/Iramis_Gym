@@ -1,18 +1,24 @@
 import React from 'react';
+import { useMagnetic } from '../motion/useMagnetic';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'pill';
   size?: 'sm' | 'md' | 'lg';
+  magnetic?: boolean;
   children: React.ReactNode;
 }
 
 export const Button: React.FC<ButtonProps> = ({
   variant = 'primary',
   size = 'md',
+  magnetic,
   children,
   className = '',
   ...props
 }) => {
+  const isMagnetic = magnetic ?? (variant === 'primary' || variant === 'pill');
+  const magRef = useMagnetic<HTMLButtonElement>(isMagnetic ? 0.3 : 0);
+
   const base = 'inline-flex items-center justify-center font-barlow font-bold uppercase tracking-widest transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed';
 
   const variants = {
@@ -30,6 +36,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   return (
     <button
+      ref={isMagnetic ? magRef : undefined}
       className={`${base} ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >

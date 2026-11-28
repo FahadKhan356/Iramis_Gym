@@ -1,9 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import gsap from 'gsap';
 import { useI18n } from '../i18n/I18nContext';
 import { SectionTitle } from '../components/SectionTitle';
 import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
+import { dur, ease, prefersReducedMotion } from '../motion/tokens';
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5">
@@ -11,12 +13,39 @@ const CheckIcon = () => (
   </svg>
 );
 
-const SuccessIcon = () => (
-  <svg width="48" height="48" viewBox="0 0 48 48" fill="none" className="mx-auto mb-4">
-    <circle cx="24" cy="24" r="22" stroke="#10B981" strokeWidth="2" strokeDasharray="138.2" strokeDashoffset="0" className="animate-[dash_0.8s_ease-out_forwards]" />
-    <polyline points="14,24 21,31 34,17" stroke="#10B981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
+const SuccessIcon = () => {
+  const ringRef = useRef<HTMLDivElement>(null);
+  const checkRef = useRef<SVGPolylineElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    if (ringRef.current) {
+      gsap.fromTo(
+        ringRef.current,
+        { scale: 0.5, opacity: 0.9 },
+        { scale: 1.6, opacity: 0, duration: 0.7, ease: ease.out }
+      );
+    }
+    if (checkRef.current) {
+      const len = checkRef.current.getTotalLength();
+      gsap.fromTo(
+        checkRef.current,
+        { strokeDasharray: len, strokeDashoffset: len },
+        { strokeDashoffset: 0, duration: 0.5, delay: 0.1, ease: ease.out }
+      );
+    }
+  }, []);
+
+  return (
+    <div className="relative w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+      <div ref={ringRef} className="absolute inset-0 rounded-full border-2 border-accent pointer-events-none" />
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" stroke="#10B981" strokeWidth="2" />
+        <polyline ref={checkRef} points="14,24 21,31 34,17" stroke="#10B981" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+    </div>
+  );
+};
 
 interface ModalProps {
   plan: { name: string };
@@ -28,6 +57,21 @@ const JoinModal: React.FC<ModalProps> = ({ plan, onClose }) => {
   const [form, setForm] = useState({ name: '', email: '', phone: '' });
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const modalBoxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = modalBoxRef.current;
+    if (!el) return;
+    if (prefersReducedMotion()) {
+      gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: dur.fast });
+    } else {
+      gsap.fromTo(
+        el,
+        { opacity: 0, scale: 0.92, filter: 'blur(6px)' },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: dur.base, ease: ease.out }
+      );
+    }
+  }, []);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -40,14 +84,23 @@ const JoinModal: React.FC<ModalProps> = ({ plan, onClose }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) setSuccess(true);
+    if (validate()) {
+      setSuccess(true);
+    } else if (modalBoxRef.current && !prefersReducedMotion()) {
+      gsap.fromTo(
+        modalBoxRef.current,
+        { x: -8 },
+        { x: 0, duration: 0.35, ease: 'elastic.out(1, 0.3)' }
+      );
+    }
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-canvas/80 backdrop-blur-sm" />
       <div
-        className="relative bg-surface-low border border-border-subtle rounded-xl p-8 w-full max-w-md shadow-[0_16px_40px_-8px_rgba(0,0,0,0.7)] animate-fade-in"
+        ref={modalBoxRef}
+        className="relative bg-surface-low border border-border-subtle rounded-xl p-8 w-full max-w-md shadow-[0_16px_40px_-8px_rgba(0,0,0,0.7)]"
         onClick={e => e.stopPropagation()}
       >
         <button

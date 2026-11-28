@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import gsap from 'gsap';
 import { useI18n } from '../i18n/I18nContext';
 import { LanguageToggle } from './LanguageToggle';
 import { useAnnouncement } from '../context/AnnouncementContext';
+import { ease, dur, prefersReducedMotion } from '../motion/tokens';
 
 export const Header: React.FC = () => {
   const { t } = useI18n();
@@ -10,16 +12,24 @@ export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const { banner, isVisible } = useAnnouncement();
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const reduced = prefersReducedMotion();
+    gsap.fromTo(
+      el,
+      { opacity: 0, y: reduced ? 0 : -24 },
+      { opacity: 1, y: 0, duration: reduced ? dur.fast : dur.base, ease: ease.out }
+    );
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setIsMobileOpen(false);
-  }, [location]);
 
   const navLinks = [
     { href: '/', label: t.nav.home },
@@ -46,6 +56,7 @@ export const Header: React.FC = () => {
       )}
 
       <header
+        ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled
             ? 'bg-canvas/95 backdrop-blur-md border-b border-border-subtle'
@@ -124,6 +135,7 @@ export const Header: React.FC = () => {
                 <Link
                   key={link.href}
                   to={link.href}
+                  onClick={() => setIsMobileOpen(false)}
                   className={`py-3 px-4 rounded-lg font-inter text-body-default font-medium transition-colors ${
                     isActive(link.href)
                       ? 'bg-accent/10 text-accent'

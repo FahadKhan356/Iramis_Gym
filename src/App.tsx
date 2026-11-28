@@ -5,6 +5,7 @@ import { AnnouncementProvider } from './context/AnnouncementContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileBottomBar } from './components/MobileBottomBar';
+import { PageTransition } from './components/PageTransition';
 import { Home } from './pages/Home';
 import { Classes } from './pages/Classes';
 import { Training } from './pages/Training';
@@ -25,7 +26,9 @@ import { Content } from './dashboard/Content';
 const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <>
     <Header />
-    <main className="min-h-screen">{children}</main>
+    <main className="min-h-screen">
+      <PageTransition>{children}</PageTransition>
+    </main>
     <Footer />
     <MobileBottomBar />
   </>
