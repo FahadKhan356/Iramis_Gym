@@ -3,12 +3,12 @@ import gsap from 'gsap';
 import { prefersReducedMotion } from './tokens';
 
 /**
- * 3D perspective lift & tilt on hover using gsap.quickTo.
- * Automatically disabled on touch devices or reduced-motion.
+ * Premium 3D perspective lift, tilt & dynamic spotlight tracking on hover.
+ * Uses gsap.quickTo for silky 60fps interpolation; disabled on touch/reduced-motion.
  */
 export function useCardTilt<T extends HTMLElement = HTMLDivElement>(
   enabled = true,
-  maxTilt = 6
+  maxTilt = 7
 ) {
   const ref = useRef<T>(null);
 
@@ -23,24 +23,35 @@ export function useCardTilt<T extends HTMLElement = HTMLDivElement>(
       return;
     }
 
-    gsap.set(el, { transformPerspective: 900, transformStyle: 'preserve-3d' });
-    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.35, ease: 'power3.out' });
-    const ry = gsap.quickTo(el, 'rotationY', { duration: 0.35, ease: 'power3.out' });
-    const tz = gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+    gsap.set(el, { transformPerspective: 1000, transformStyle: 'preserve-3d' });
+    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.4, ease: 'power3.out' });
+    const ry = gsap.quickTo(el, 'rotationY', { duration: 0.4, ease: 'power3.out' });
+    const ty = gsap.quickTo(el, 'y', { duration: 0.4, ease: 'power3.out' });
+    const sc = gsap.quickTo(el, 'scale', { duration: 0.4, ease: 'power3.out' });
 
     const onMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = x / rect.width - 0.5;
+      const py = y / rect.height - 0.5;
+
       rx(-py * maxTilt * 2);
       ry(px * maxTilt * 2);
-      tz(-4);
+      ty(-6);
+      sc(1.015);
+
+      el.style.setProperty('--glare-x', `${(x / rect.width) * 100}%`);
+      el.style.setProperty('--glare-y', `${(y / rect.height) * 100}%`);
+      el.style.setProperty('--glare-opacity', '1');
     };
 
     const onLeave = () => {
       rx(0);
       ry(0);
-      tz(0);
+      ty(0);
+      sc(1);
+      el.style.setProperty('--glare-opacity', '0');
     };
 
     el.addEventListener('mousemove', onMove);
@@ -49,7 +60,7 @@ export function useCardTilt<T extends HTMLElement = HTMLDivElement>(
     return () => {
       el.removeEventListener('mousemove', onMove);
       el.removeEventListener('mouseleave', onLeave);
-      gsap.set(el, { clearProps: 'transform,rotationX,rotationY,y' });
+      gsap.set(el, { clearProps: 'transform,rotationX,rotationY,y,scale' });
     };
   }, [enabled, maxTilt]);
 

@@ -9,9 +9,9 @@ import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { useStagger } from '../motion/useStagger';
 import { useCountUp } from '../motion/useCountUp';
+import { useParallax } from '../motion/useParallax';
 import { ease, dur, prefersReducedMotion } from '../motion/tokens';
-import { HeroScene } from '../three/HeroScene';
-import { WeightPlate } from '../three/WeightPlate';
+import { gymImages } from '../data/gymImages';
 
 gsap.registerPlugin(useGSAP);
 
@@ -36,6 +36,8 @@ export const Home: React.FC = () => {
   const reviewsGridRef = useStagger<HTMLDivElement>({ stagger: 0.1 });
   const ratingCountRef = useCountUp<HTMLDivElement>({ end: 4.9, decimals: 1 });
   const reviewsCountRef = useCountUp<HTMLDivElement>({ end: 169, decimals: 0, suffix: '+' });
+  const heroBgRef = useParallax<HTMLImageElement>({ speed: 0.35 });
+  const aboutImgRef = useParallax<HTMLImageElement>({ speed: 0.25 });
 
   useGSAP(() => {
     const reduced = prefersReducedMotion();
@@ -64,20 +66,26 @@ export const Home: React.FC = () => {
     <div className="bg-canvas">
       {/* HERO */}
       <section className="relative min-h-screen flex items-center overflow-hidden">
-        {/* Background gradient layers */}
-        <div className="absolute inset-0 bg-canvas" />
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent" />
+        {/* Background gym photography with scroll parallax */}
+        <div className="absolute inset-0 bg-canvas overflow-hidden">
+          <img
+            ref={heroBgRef}
+            src={gymImages.heroBg}
+            alt="Iramis Gym training floor"
+            className="w-full h-[120%] -top-[10%] object-cover object-center opacity-35 scale-105 will-change-transform"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/85 to-canvas/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-canvas via-transparent to-canvas/60" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-transparent pointer-events-none" />
         {/* Grid texture */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.03] pointer-events-none"
           style={{
             backgroundImage: `linear-gradient(#FF5A1F 1px, transparent 1px), linear-gradient(90deg, #FF5A1F 1px, transparent 1px)`,
             backgroundSize: '60px 60px',
           }}
         />
-
-        {/* 3D Hero Equipment Cluster */}
-        <HeroScene />
 
         <div ref={heroRef} className="container-max relative z-10 pt-28 pb-20">
           <div className="max-w-3xl">
@@ -174,25 +182,26 @@ export const Home: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* Visual placeholder */}
+            {/* Visual gym floor photo with parallax */}
             <div className="relative">
-              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center overflow-hidden">
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <svg width="40" height="40" viewBox="0 0 22 22" fill="none">
-                      <rect x="1" y="8.5" width="3" height="5" rx="1" fill="#FF5A1F"/>
-                      <rect x="18" y="8.5" width="3" height="5" rx="1" fill="#FF5A1F"/>
-                      <rect x="4" y="6.5" width="2.5" height="9" rx="1" fill="#FF5A1F"/>
-                      <rect x="15.5" y="6.5" width="2.5" height="9" rx="1" fill="#FF5A1F"/>
-                      <rect x="6.5" y="10" width="9" height="2" rx="1" fill="#FF5A1F"/>
-                    </svg>
+              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle overflow-hidden relative shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)]">
+                <img
+                  ref={aboutImgRef}
+                  src={gymImages.aboutFloor}
+                  alt="Iramis Gym Miami facility"
+                  className="w-full h-[120%] -top-[10%] object-cover will-change-transform"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/20 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                  <div>
+                    <p className="text-text-primary text-body-sm font-inter font-semibold">Iramis Gym Miami</p>
+                    <p className="text-accent text-body-sm font-barlow font-bold uppercase tracking-widest mt-0.5">{t.about.since}</p>
                   </div>
-                  <p className="text-text-muted text-body-sm font-inter">Iramis Gym Miami</p>
-                  <p className="text-accent text-body-sm font-barlow font-bold uppercase tracking-widest mt-1">{t.about.since}</p>
+                  <Badge variant="orange">2711 NW 17TH AVE</Badge>
                 </div>
               </div>
               {/* Accent corner */}
-              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/5 rounded-full blur-2xl" />
+              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
             </div>
           </div>
         </div>
@@ -280,18 +289,21 @@ export const Home: React.FC = () => {
                   ) : t.classes.bootCamp.cta}
                 </Button>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                <WeightPlate />
-                <div className="w-40 h-40 rounded-full border-2 border-accent/30 flex items-center justify-center relative">
-                  <div className="w-32 h-32 rounded-full border-2 border-accent/50 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="font-barlow font-bold text-headline-lg text-accent">SAT</div>
-                      <div className="font-barlow font-bold text-metric-numeral text-text-primary leading-none">8</div>
-                      <div className="font-barlow text-body-sm text-text-muted">AM</div>
+              <div className="relative">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden border border-accent/30 relative shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)]">
+                  <img
+                    src={gymImages.bootCamp}
+                    alt="Saturday Boot Camp 8:00 AM"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/25 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="font-barlow font-bold text-headline-md text-accent">SAT</span>
+                      <span className="font-barlow font-bold text-headline-md text-text-primary">8:00 AM</span>
                     </div>
+                    <Badge variant="orange">OUTDOOR</Badge>
                   </div>
-                  {/* Spinning ring */}
-                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/20 animate-spin-slow" />
                 </div>
               </div>
             </div>
@@ -315,7 +327,7 @@ export const Home: React.FC = () => {
               { name: t.membership.plans.barbell.name, features: t.membership.plans.barbell.features, featured: true },
               { name: t.membership.plans.elite.name, features: t.membership.plans.elite.features, featured: false },
             ].map((plan) => (
-              <Card key={plan.name} accent={plan.featured} className="p-6 relative">
+              <Card key={plan.name} hover accent={plan.featured} className="p-6 relative">
                 {plan.featured && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                     <Badge variant="orange">{t.membership.mostPopular}</Badge>
@@ -359,7 +371,7 @@ export const Home: React.FC = () => {
 
           <div ref={reviewsGridRef} className="grid md:grid-cols-3 gap-6">
             {t.reviews.items.map((review, i) => (
-              <Card key={i} className="p-6">
+              <Card key={i} hover className="p-6">
                 <div className="flex gap-0.5 mb-4">
                   {[...Array(review.rating)].map((_, j) => <StarIcon key={j} />)}
                 </div>

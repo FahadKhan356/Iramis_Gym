@@ -8,6 +8,7 @@ import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { useStagger } from '../motion/useStagger';
 import { ease, prefersReducedMotion } from '../motion/tokens';
+import { gymImages } from '../data/gymImages';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -155,12 +156,15 @@ export const Training: React.FC = () => {
         <div className="container-max">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="relative">
-              <div className="aspect-[3/4] max-w-sm bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-20 h-20 rounded-full bg-surface-high flex items-center justify-center mx-auto mb-4">
-                    <span className="font-barlow font-bold text-headline-md text-text-muted">T</span>
-                  </div>
-                  <p className="font-barlow font-bold uppercase text-label-caps text-text-muted tracking-widest">{t.training.trainerName}</p>
+              <div className="aspect-[3/4] max-w-sm bg-surface-low rounded-xl border border-border-subtle overflow-hidden relative shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)]">
+                <img
+                  src={gymImages.trainer}
+                  alt={t.training.trainerName}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-transparent to-transparent" />
+                <div className="absolute bottom-5 left-5">
+                  <p className="font-barlow font-bold uppercase text-label-caps text-text-primary tracking-widest">{t.training.trainerName}</p>
                 </div>
               </div>
               <div className="absolute -bottom-4 -right-4 bg-accent rounded-lg p-4">

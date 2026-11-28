@@ -5,16 +5,9 @@ import { SectionTitle } from '../components/SectionTitle';
 import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
-
-const DumbbellIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 22 22" fill="none">
-    <rect x="1" y="8.5" width="3" height="5" rx="1" fill="#FF5A1F"/>
-    <rect x="18" y="8.5" width="3" height="5" rx="1" fill="#FF5A1F"/>
-    <rect x="4" y="6.5" width="2.5" height="9" rx="1" fill="#FF5A1F"/>
-    <rect x="15.5" y="6.5" width="2.5" height="9" rx="1" fill="#FF5A1F"/>
-    <rect x="6.5" y="10" width="9" height="2" rx="1" fill="#FF5A1F"/>
-  </svg>
-);
+import { gymImages } from '../data/gymImages';
+import { useParallax } from '../motion/useParallax';
+import { useStagger } from '../motion/useStagger';
 
 const facilityFeatures = [
   { icon: '🏋️', title: 'Free Weights Area', desc: 'Full rack of dumbbells, barbells, and Olympic plates.' },
@@ -27,6 +20,9 @@ const facilityFeatures = [
 
 export const Gym: React.FC = () => {
   const { t } = useI18n();
+  const heroImgRef = useParallax<HTMLImageElement>({ speed: 0.25 });
+  const equipRef = useStagger<HTMLDivElement>({ stagger: 0.08 });
+  const spaceRef = useStagger<HTMLDivElement>({ stagger: 0.08 });
 
   return (
     <div className="bg-canvas pt-24">
@@ -50,16 +46,24 @@ export const Gym: React.FC = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center overflow-hidden">
-                <div className="text-center">
-                  <DumbbellIcon />
-                  <p className="text-text-muted text-body-sm font-inter mt-4">Iramis Gym Miami</p>
-                  <p className="text-accent text-label-caps font-barlow font-bold uppercase tracking-widest mt-1">
-                    2711 NW 17TH AVE
-                  </p>
+              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle overflow-hidden relative shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)]">
+                <img
+                  ref={heroImgRef}
+                  src={gymImages.gymHero}
+                  alt="Iramis Gym training equipment"
+                  className="w-full h-[120%] -top-[10%] object-cover will-change-transform"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/20 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                  <div>
+                    <p className="text-text-primary text-body-sm font-inter font-semibold">Iramis Gym Miami</p>
+                    <p className="text-accent text-label-caps font-barlow font-bold uppercase tracking-widest mt-0.5">
+                      2711 NW 17TH AVE
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/5 rounded-full blur-2xl" />
+              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
             </div>
           </div>
         </div>
@@ -90,7 +94,7 @@ export const Gym: React.FC = () => {
           <SectionTitle subtitle="State-of-the-Art" className="mb-10">
             {t.gym.equipmentTitle}
           </SectionTitle>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div ref={equipRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {t.gym.highlights.map((item, i) => (
               <Card key={i} hover className="p-6">
                 <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
@@ -115,7 +119,7 @@ export const Gym: React.FC = () => {
           <SectionTitle subtitle="Everything You Need" className="mb-10">
             {t.gym.galleryTitle}
           </SectionTitle>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div ref={spaceRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {facilityFeatures.map(f => (
               <Card key={f.title} hover className="p-6">
                 <div className="text-3xl mb-4">{f.icon}</div>

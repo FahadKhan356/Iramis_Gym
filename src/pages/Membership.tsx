@@ -6,7 +6,6 @@ import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { dur, ease, prefersReducedMotion } from '../motion/tokens';
-import { MembershipBadge } from '../three/MembershipBadge';
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5">
@@ -224,11 +223,6 @@ export const Membership: React.FC = () => {
                   </div>
                 )}
                 <Card accent={plan.featured} hover className="p-8 flex flex-col flex-1 relative">
-                  {plan.featured && (
-                    <div className="absolute top-4 right-4" style={{ transform: 'translateZ(20px)' }}>
-                      <MembershipBadge />
-                    </div>
-                  )}
                   <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-2" style={{ transform: 'translateZ(12px)' }}>
                     {plan.name}
                   </h3>
