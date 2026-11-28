@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="#0F1012"/>
+  <!-- Dumbbell bar -->
+  <rect x="20" y="30" width="24" height="4" rx="2" fill="#FF5A1F"/>
+  <!-- Left plate -->
+  <rect x="12" y="26" width="8" height="12" rx="2" fill="#FF5A1F"/>
+  <!-- Right plate -->
+  <rect x="44" y="26" width="8" height="12" rx="2" fill="#FF5A1F"/>
+</svg>

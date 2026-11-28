@@ -1,0 +1,377 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useI18n } from '../i18n/I18nContext';
+import { Badge } from '../components/Badge';
+import { SectionTitle } from '../components/SectionTitle';
+import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+
+const StarIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#FF5A1F" stroke="none">
+    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+  </svg>
+);
+
+const CheckIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+);
+
+export const Home: React.FC = () => {
+  const { t } = useI18n();
+  const [reservedBootCamp, setReservedBootCamp] = useState(false);
+
+  return (
+    <div className="bg-canvas">
+      {/* HERO */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Background gradient layers */}
+        <div className="absolute inset-0 bg-canvas" />
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-transparent" />
+        {/* Grid texture */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `linear-gradient(#FF5A1F 1px, transparent 1px), linear-gradient(90deg, #FF5A1F 1px, transparent 1px)`,
+            backgroundSize: '60px 60px',
+          }}
+        />
+
+        {/* 3D Hero placeholder */}
+        <div className="hero-3d-scene absolute right-0 top-0 bottom-0 w-1/2 opacity-20 pointer-events-none">
+          <div className="absolute right-20 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-accent/10 blur-3xl" />
+          <div className="absolute right-40 top-1/3 w-32 h-32 rounded-full bg-primary/10 blur-2xl" />
+        </div>
+
+        <div className="container-max relative z-10 pt-28 pb-20">
+          <div className="max-w-3xl">
+            {/* Status badges */}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <Badge variant="green" dot>
+                {t.hero.statusOpen} · {t.hero.closesAt}
+              </Badge>
+              <div className="flex items-center gap-2 bg-surface-low border border-border-subtle rounded-full px-3 py-1">
+                <div className="flex gap-0.5">
+                  {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
+                </div>
+                <span className="text-text-primary font-inter font-semibold text-body-sm">4.9</span>
+                <span className="text-text-muted text-body-sm font-inter">(169 {t.hero.reviews})</span>
+              </div>
+            </div>
+
+            {/* Tagline */}
+            <p className="font-barlow font-bold uppercase text-label-caps text-accent tracking-[0.2em] mb-4">
+              {t.hero.tagline}
+            </p>
+
+            {/* Headline */}
+            <h1 className="font-barlow font-bold uppercase text-display-hero text-text-primary leading-[0.95] tracking-tight mb-6">
+              {t.hero.headline.split('\n').map((line, i) => (
+                <React.Fragment key={i}>
+                  {i === 1 ? <span className="text-gradient-orange">{line}</span> : line}
+                  {i < t.hero.headline.split('\n').length - 1 && <br />}
+                </React.Fragment>
+              ))}
+            </h1>
+
+            {/* Subline */}
+            <p className="text-text-muted text-body-lg font-inter max-w-xl mb-10">
+              {t.hero.subline}
+            </p>
+
+            {/* CTAs */}
+            <div className="flex flex-wrap gap-4">
+              <Link to="/membership">
+                <Button variant="pill" size="lg">{t.hero.cta1}</Button>
+              </Link>
+              <Link to="/visit">
+                <Button variant="secondary" size="lg">{t.hero.freeTrial}</Button>
+              </Link>
+              <Link to="/classes">
+                <Button variant="ghost" size="lg">{t.hero.cta2}</Button>
+              </Link>
+            </div>
+
+            {/* Stats row */}
+            <div className="flex flex-wrap gap-8 mt-12 pt-10 border-t border-border-subtle">
+              {[
+                { num: '4.9', label: t.hero.googleRating },
+                { num: '169+', label: t.hero.reviews },
+                { num: '8AM', label: 'Saturday Boot Camp' },
+              ].map(stat => (
+                <div key={stat.label}>
+                  <div className="font-barlow font-bold text-metric-numeral text-accent leading-none">{stat.num}</div>
+                  <div className="text-text-muted text-body-sm font-inter mt-1 uppercase tracking-widest">{stat.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom fade */}
+        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-canvas to-transparent" />
+      </section>
+
+      {/* ABOUT / STORY */}
+      <section className="section-pad bg-surface-lowest">
+        <div className="container-max">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <SectionTitle subtitle={t.about.subtitle}>
+                {t.about.title}
+              </SectionTitle>
+              <p className="text-text-muted text-body-lg font-inter mt-6 mb-4">{t.about.body1}</p>
+              <p className="text-text-muted text-body-default font-inter mb-8">{t.about.body2}</p>
+              <div className="flex flex-wrap gap-4">
+                <div className="flex items-center gap-2 text-body-sm font-inter text-text-muted">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  {t.about.address}
+                </div>
+                <div className="flex items-center gap-2 text-body-sm font-inter text-text-muted">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.71 3.38 2 2 0 0 1 3.68 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                  {t.about.phone}
+                </div>
+              </div>
+            </div>
+            {/* Visual placeholder */}
+            <div className="relative">
+              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center overflow-hidden">
+                <div className="text-center">
+                  <div className="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg width="40" height="40" viewBox="0 0 22 22" fill="none">
+                      <rect x="1" y="8.5" width="3" height="5" rx="1" fill="#FF5A1F"/>
+                      <rect x="18" y="8.5" width="3" height="5" rx="1" fill="#FF5A1F"/>
+                      <rect x="4" y="6.5" width="2.5" height="9" rx="1" fill="#FF5A1F"/>
+                      <rect x="15.5" y="6.5" width="2.5" height="9" rx="1" fill="#FF5A1F"/>
+                      <rect x="6.5" y="10" width="9" height="2" rx="1" fill="#FF5A1F"/>
+                    </svg>
+                  </div>
+                  <p className="text-text-muted text-body-sm font-inter">Iramis Gym Miami</p>
+                  <p className="text-accent text-body-sm font-barlow font-bold uppercase tracking-widest mt-1">{t.about.since}</p>
+                </div>
+              </div>
+              {/* Accent corner */}
+              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/5 rounded-full blur-2xl" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CLASSES PREVIEW */}
+      <section className="section-pad">
+        <div className="container-max">
+          <div className="flex items-end justify-between mb-10">
+            <SectionTitle subtitle={t.classes.subtitle}>{t.classes.title}</SectionTitle>
+            <Link to="/classes">
+              <Button variant="ghost" size="sm">{t.common.viewAll} →</Button>
+            </Link>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                type: t.classes.filterAerobics,
+                icon: '🏃',
+                desc: 'High-energy group sessions for all levels.',
+                days: 'Mon–Fri & Sun',
+                badge: 'orange' as const,
+              },
+              {
+                type: t.classes.filterPersonal,
+                icon: '💪',
+                desc: 'One-on-one sessions with certified trainers.',
+                days: 'Mon–Fri',
+                badge: 'muted' as const,
+              },
+              {
+                type: t.classes.filterBootCamp,
+                icon: '⚡',
+                desc: 'Signature outdoor Boot Camp at 8:00 AM.',
+                days: 'Saturday',
+                badge: 'green' as const,
+              },
+            ].map((cls) => (
+              <Card key={cls.type} hover className="p-6">
+                <div className="text-3xl mb-4">{cls.icon}</div>
+                <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-2">{cls.type}</h3>
+                <p className="text-text-muted text-body-sm font-inter mb-4">{cls.desc}</p>
+                <div className="flex items-center justify-between">
+                  <Badge variant={cls.badge}>{cls.days}</Badge>
+                  <Link to="/classes" className="text-accent text-body-sm font-inter hover:underline">
+                    {t.common.learnMore} →
+                  </Link>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SATURDAY BOOT CAMP HIGHLIGHT */}
+      <section className="section-pad bg-surface-lowest">
+        <div className="container-max">
+          <Card accent className="p-8 md:p-12 relative overflow-hidden animate-pulse-accent">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-accent/5 rounded-full blur-3xl" />
+            <div className="relative z-10 grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <Badge variant="green" dot className="mb-4">SATURDAY ONLY</Badge>
+                <h2 className="font-barlow font-bold uppercase text-headline-lg text-text-primary mb-4">
+                  {t.classes.bootCamp.title}
+                </h2>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="font-barlow font-bold text-metric-numeral text-accent leading-none">8:00</span>
+                  <span className="font-barlow font-bold text-headline-md text-text-muted">AM</span>
+                </div>
+                <p className="text-text-muted text-body-lg font-inter mb-6">
+                  {t.classes.bootCamp.description}
+                </p>
+                <Button
+                  variant="pill"
+                  size="lg"
+                  onClick={() => setReservedBootCamp(true)}
+                  disabled={reservedBootCamp}
+                  className={reservedBootCamp ? 'bg-emerald hover:bg-emerald' : ''}
+                >
+                  {reservedBootCamp ? (
+                    <span className="flex items-center gap-2">
+                      <CheckIcon /> {t.classes.classCard.reserved}
+                    </span>
+                  ) : t.classes.bootCamp.cta}
+                </Button>
+              </div>
+              <div className="flex items-center justify-center">
+                <div className="w-48 h-48 rounded-full border-2 border-accent/30 flex items-center justify-center relative">
+                  <div className="w-36 h-36 rounded-full border-2 border-accent/50 flex items-center justify-center">
+                    <div className="text-center">
+                      <div className="font-barlow font-bold text-headline-lg text-accent">SAT</div>
+                      <div className="font-barlow font-bold text-metric-numeral text-text-primary leading-none">8</div>
+                      <div className="font-barlow text-body-sm text-text-muted">AM</div>
+                    </div>
+                  </div>
+                  {/* Spinning ring */}
+                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/20 animate-spin-slow" />
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* MEMBERSHIP TEASER */}
+      <section className="section-pad">
+        <div className="container-max text-center">
+          <SectionTitle align="center" className="mb-4">
+            {t.membership.title}
+          </SectionTitle>
+          <p className="text-text-muted text-body-lg font-inter max-w-xl mx-auto mb-10">
+            {t.membership.subtitle}
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {[
+              { name: t.membership.plans.basic.name, features: t.membership.plans.basic.features, featured: false },
+              { name: t.membership.plans.barbell.name, features: t.membership.plans.barbell.features, featured: true },
+              { name: t.membership.plans.elite.name, features: t.membership.plans.elite.features, featured: false },
+            ].map((plan) => (
+              <Card key={plan.name} accent={plan.featured} className="p-6 relative">
+                {plan.featured && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <Badge variant="orange">{t.membership.mostPopular}</Badge>
+                  </div>
+                )}
+                <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-3">{plan.name}</h3>
+                <div className="mb-4">
+                  <span className="font-barlow font-bold text-metric-numeral text-accent">[PRICE]</span>
+                  <span className="text-text-muted text-body-default font-inter">{t.membership.perMonth}</span>
+                </div>
+                <ul className="space-y-2 mb-6 text-left">
+                  {plan.features.slice(0, 3).map((f, i) => (
+                    <li key={i} className="flex items-center gap-2 text-text-muted text-body-sm font-inter">
+                      <CheckIcon /> {f}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            ))}
+          </div>
+
+          <Link to="/membership">
+            <Button variant="pill" size="lg">{t.nav.joinNow}</Button>
+          </Link>
+        </div>
+      </section>
+
+      {/* REVIEWS */}
+      <section className="section-pad bg-surface-lowest">
+        <div className="container-max">
+          <div className="flex items-end justify-between mb-10">
+            <SectionTitle>{t.reviews.title}</SectionTitle>
+            <div className="flex items-center gap-3">
+              <div className="flex gap-0.5">
+                {[...Array(5)].map((_, i) => <StarIcon key={i} />)}
+              </div>
+              <span className="font-barlow font-bold text-headline-md text-accent">{t.reviews.rating}</span>
+              <span className="text-text-muted text-body-sm font-inter">/ {t.reviews.totalReviews} {t.reviews.googleReviews}</span>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {t.reviews.items.map((review, i) => (
+              <Card key={i} className="p-6">
+                <div className="flex gap-0.5 mb-4">
+                  {[...Array(review.rating)].map((_, j) => <StarIcon key={j} />)}
+                </div>
+                <p className="text-text-muted text-body-default font-inter italic mb-4">"{review.text}"</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-surface-high flex items-center justify-center">
+                    <span className="text-text-muted font-barlow font-bold text-body-sm">{review.name[0]}</span>
+                  </div>
+                  <span className="text-text-primary font-inter font-semibold text-body-sm">{review.name}</span>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LOCATION */}
+      <section className="section-pad">
+        <div className="container-max">
+          <SectionTitle subtitle={t.about.address} className="mb-8">{t.visit.title}</SectionTitle>
+
+          {/* Map placeholder */}
+          <div className="aspect-video max-h-96 bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center mb-8">
+            <div className="text-center">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="1.5" className="mx-auto mb-4">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <p className="font-barlow font-bold uppercase text-label-caps text-text-muted tracking-widest">2711 NW 17th Ave, Miami, FL 33142</p>
+              <a
+                href="https://maps.google.com/?q=2711+NW+17th+Ave+Miami+FL+33142"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent text-body-sm font-inter hover:underline mt-2 block"
+              >
+                Open in Google Maps →
+              </a>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link to="/visit">
+              <Button variant="pill" size="lg">{t.visit.form.submit}</Button>
+            </Link>
+            <a href="tel:+17862912118">
+              <Button variant="secondary" size="lg">+1 786-291-2118</Button>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
