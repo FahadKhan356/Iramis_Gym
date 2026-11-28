@@ -8,6 +8,7 @@ import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { classesData } from '../data/mockData';
 import { dur, ease, prefersReducedMotion } from '../motion/tokens';
+import { WeightPlateSpinner } from '../three/WeightPlateSpinner';
 
 gsap.registerPlugin(Flip);
 
@@ -134,10 +135,8 @@ export const Classes: React.FC = () => {
         <div className="container-max">
           {filtered.length === 0 ? (
             <div className="text-center py-24">
-              <div className="w-16 h-16 rounded-full bg-surface-low border border-border-subtle flex items-center justify-center mx-auto mb-4">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A8ACB3" strokeWidth="1.5">
-                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
+              <div className="mx-auto mb-4 flex items-center justify-center">
+                <WeightPlateSpinner size={64} />
               </div>
               <p className="font-barlow font-bold uppercase text-headline-sm text-text-muted">No classes found</p>
               <button onClick={() => { setDayFilter('all'); setTypeFilter('all'); }} className="mt-4 text-accent text-body-sm font-inter hover:underline">

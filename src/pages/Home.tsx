@@ -10,6 +10,8 @@ import { Button } from '../components/Button';
 import { useStagger } from '../motion/useStagger';
 import { useCountUp } from '../motion/useCountUp';
 import { ease, dur, prefersReducedMotion } from '../motion/tokens';
+import { HeroScene } from '../three/HeroScene';
+import { WeightPlate } from '../three/WeightPlate';
 
 gsap.registerPlugin(useGSAP);
 
@@ -74,11 +76,8 @@ export const Home: React.FC = () => {
           }}
         />
 
-        {/* 3D Hero placeholder */}
-        <div className="hero-3d-scene absolute right-0 top-0 bottom-0 w-1/2 opacity-20 pointer-events-none">
-          <div className="absolute right-20 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full bg-accent/10 blur-3xl" />
-          <div className="absolute right-40 top-1/3 w-32 h-32 rounded-full bg-primary/10 blur-2xl" />
-        </div>
+        {/* 3D Hero Equipment Cluster */}
+        <HeroScene />
 
         <div ref={heroRef} className="container-max relative z-10 pt-28 pb-20">
           <div className="max-w-3xl">
@@ -281,9 +280,10 @@ export const Home: React.FC = () => {
                   ) : t.classes.bootCamp.cta}
                 </Button>
               </div>
-              <div className="flex items-center justify-center">
-                <div className="w-48 h-48 rounded-full border-2 border-accent/30 flex items-center justify-center relative">
-                  <div className="w-36 h-36 rounded-full border-2 border-accent/50 flex items-center justify-center">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <WeightPlate />
+                <div className="w-40 h-40 rounded-full border-2 border-accent/30 flex items-center justify-center relative">
+                  <div className="w-32 h-32 rounded-full border-2 border-accent/50 flex items-center justify-center">
                     <div className="text-center">
                       <div className="font-barlow font-bold text-headline-lg text-accent">SAT</div>
                       <div className="font-barlow font-bold text-metric-numeral text-text-primary leading-none">8</div>

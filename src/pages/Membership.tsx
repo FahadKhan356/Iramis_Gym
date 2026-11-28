@@ -6,6 +6,7 @@ import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { dur, ease, prefersReducedMotion } from '../motion/tokens';
+import { MembershipBadge } from '../three/MembershipBadge';
 
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2.5">
@@ -211,19 +212,24 @@ export const Membership: React.FC = () => {
       {/* Plans */}
       <section className="section-pad">
         <div className="container-max">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-8 perspective-1000">
             {plans.map((plan) => (
               <div
                 key={plan.key}
-                className={`relative flex flex-col ${plan.featured ? 'md:-mt-6 md:mb-6' : ''}`}
+                className={`relative flex flex-col transform-style-3d ${plan.featured ? 'md:-mt-6 md:mb-6' : ''}`}
               >
                 {plan.featured && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10">
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2" style={{ transform: 'translateX(-50%) translateZ(24px)' }}>
                     <Badge variant="orange">{t.membership.mostPopular}</Badge>
                   </div>
                 )}
-                <Card accent={plan.featured} className="p-8 flex flex-col flex-1">
-                  <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-2">
+                <Card accent={plan.featured} hover className="p-8 flex flex-col flex-1 relative">
+                  {plan.featured && (
+                    <div className="absolute top-4 right-4" style={{ transform: 'translateZ(20px)' }}>
+                      <MembershipBadge />
+                    </div>
+                  )}
+                  <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-2" style={{ transform: 'translateZ(12px)' }}>
                     {plan.name}
                   </h3>
                   <div className="flex items-baseline gap-1 mb-6 pb-6 border-b border-border-subtle">
