@@ -7,6 +7,7 @@ import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
 import { classesData } from '../data/mockData';
+import { gymImages } from '../data/gymImages';
 import { dur, ease, prefersReducedMotion } from '../motion/tokens';
 
 gsap.registerPlugin(Flip);
@@ -159,53 +160,65 @@ export const Classes: React.FC = () => {
                     <Card
                       accent={isFeatured}
                       hover
-                      className={`p-6 h-full ${isFeatured ? 'animate-pulse-accent pt-7' : ''}`}
+                      className={`p-6 h-full flex flex-col justify-between overflow-hidden ${isFeatured ? 'animate-pulse-accent pt-7' : ''}`}
                     >
-                    {/* Type badge */}
-                    <div className="flex items-start justify-between mb-4">
-                      <Badge variant={typeColor(cls.type) as 'orange' | 'green' | 'muted'}>
-                        {cls.type === 'aerobics' ? t.classes.filterAerobics
-                          : cls.type === 'boot-camp' ? t.classes.filterBootCamp
-                          : t.classes.filterPersonal}
-                      </Badge>
-                      <span className="text-text-muted text-body-sm font-inter">{cls.duration}</span>
-                    </div>
-
-                    {/* Name */}
-                    <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-4">
-                      {cls.name}
-                    </h3>
-
-                    {/* Details */}
-                    <div className="space-y-2 mb-5 border-t border-border-subtle pt-4">
-                      {[
-                        { label: t.classes.classCard.time, value: cls.time },
-                        { label: t.classes.classCard.trainer, value: cls.trainer },
-                        { label: t.classes.classCard.spots, value: `${cls.spots} spots` },
-                      ].map(row => (
-                        <div key={row.label} className="flex items-center justify-between text-body-sm font-inter">
-                          <span className="text-text-muted">{row.label}</span>
-                          <span className={`text-text-primary font-medium ${row.value === '[TRAINER NAME]' ? 'italic text-text-muted' : ''}`}>
-                            {row.value}
-                          </span>
+                      <div>
+                        {/* Class visual thumbnail */}
+                        <div className="relative h-36 -mx-6 -mt-6 mb-4 overflow-hidden">
+                          <img
+                            src={gymImages.classes[cls.type]}
+                            alt={cls.name}
+                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+                          <div className="absolute top-3 left-3">
+                            <Badge variant={typeColor(cls.type) as 'orange' | 'green' | 'muted'}>
+                              {cls.type === 'aerobics' ? t.classes.filterAerobics
+                                : cls.type === 'boot-camp' ? t.classes.filterBootCamp
+                                : t.classes.filterPersonal}
+                            </Badge>
+                          </div>
+                          <div className="absolute top-3 right-3 bg-canvas/85 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-xs font-inter font-medium text-text-primary border border-border-subtle shadow">
+                            {cls.duration}
+                          </div>
                         </div>
-                      ))}
-                    </div>
 
-                    {/* CTA */}
-                    <Button
-                      variant={isReserved ? 'ghost' : 'primary'}
-                      size="sm"
-                      className={`w-full ${isReserved ? 'bg-emerald/20 text-emerald border-emerald/30 hover:bg-emerald/20' : ''}`}
-                      onClick={() => handleReserve(cls.id)}
-                      disabled={isReserved}
-                    >
-                      {isReserved ? (
-                        <span className="flex items-center gap-2 justify-center">
-                          <CheckIcon /> {t.classes.classCard.reserved}
-                        </span>
-                      ) : t.classes.classCard.reserve}
-                    </Button>
+                        {/* Name */}
+                        <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-3">
+                          {cls.name}
+                        </h3>
+
+                        {/* Details */}
+                        <div className="space-y-2 mb-5 border-t border-border-subtle pt-4">
+                          {[
+                            { label: t.classes.classCard.time, value: cls.time },
+                            { label: t.classes.classCard.trainer, value: cls.trainer },
+                            { label: t.classes.classCard.spots, value: `${cls.spots} spots` },
+                          ].map(row => (
+                            <div key={row.label} className="flex items-center justify-between text-body-sm font-inter">
+                              <span className="text-text-muted">{row.label}</span>
+                              <span className={`text-text-primary font-medium ${row.value === '[TRAINER NAME]' ? 'italic text-text-muted' : ''}`}>
+                                {row.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* CTA */}
+                      <Button
+                        variant={isReserved ? 'ghost' : 'primary'}
+                        size="sm"
+                        className={`w-full mt-2 ${isReserved ? 'bg-emerald/20 text-emerald border-emerald/30 hover:bg-emerald/20' : ''}`}
+                        onClick={() => handleReserve(cls.id)}
+                        disabled={isReserved}
+                      >
+                        {isReserved ? (
+                          <span className="flex items-center gap-2 justify-center">
+                            <CheckIcon /> {t.classes.classCard.reserved}
+                          </span>
+                        ) : t.classes.classCard.reserve}
+                      </Button>
                     </Card>
                   </div>
                 );
@@ -243,16 +256,21 @@ export const Classes: React.FC = () => {
                   ) : t.classes.bootCamp.cta}
                 </Button>
               </div>
-              <div className="flex items-center justify-center">
-                <div className="w-48 h-48 rounded-full border-2 border-accent/30 flex items-center justify-center relative">
-                  <div className="w-36 h-36 rounded-full border-2 border-accent/50 flex items-center justify-center">
-                    <div className="text-center">
-                      <div className="font-barlow font-bold text-headline-lg text-accent">SAT</div>
-                      <div className="font-barlow font-bold text-metric-numeral text-text-primary leading-none">8</div>
-                      <div className="font-barlow text-body-sm text-text-muted">AM</div>
+              <div className="relative">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden border border-accent/30 relative shadow-[0_20px_40px_-12px_rgba(0,0,0,0.8)]">
+                  <img
+                    src={gymImages.bootCamp}
+                    alt="Saturday Boot Camp 8:00 AM"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/25 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="font-barlow font-bold text-headline-md text-accent">SAT</span>
+                      <span className="font-barlow font-bold text-headline-md text-text-primary">8:00 AM</span>
                     </div>
+                    <Badge variant="orange">OUTDOOR MIAMI</Badge>
                   </div>
-                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-accent/20 animate-spin-slow" />
                 </div>
               </div>
             </div>

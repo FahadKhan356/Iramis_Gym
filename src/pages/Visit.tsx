@@ -4,6 +4,7 @@ import { SectionTitle } from '../components/SectionTitle';
 import { Card } from '../components/Card';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
+import { gymImages } from '../data/gymImages';
 
 
 
@@ -115,15 +116,31 @@ export const Visit: React.FC = () => {
 
             {/* Map placeholder + Form */}
             <div className="space-y-8">
-              {/* Map */}
-              <div className="aspect-video bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center">
-                <div className="text-center">
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="1.5" className="mx-auto mb-3">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-                  </svg>
-                  <p className="font-barlow font-bold uppercase text-label-caps text-text-muted tracking-widest text-sm">
+              {/* Facility Preview & Location */}
+              <div className="relative aspect-video rounded-xl overflow-hidden border border-border-subtle group shadow-lg bg-surface-low">
+                <img
+                  src={gymImages.realIramisGym}
+                  alt="Iramis Gym 2711 NW 17th Ave, Miami, FL"
+                  className="w-full h-full object-cover contrast-[1.05] brightness-[0.72] transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                  <div className="w-12 h-12 rounded-full bg-accent/20 border border-accent flex items-center justify-center mb-3 shadow-[0_0_20px_rgba(255,90,31,0.4)]">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                  </div>
+                  <p className="font-barlow font-bold uppercase text-text-primary text-base tracking-wider drop-shadow">
                     2711 NW 17th Ave, Miami, FL 33142
                   </p>
+                  <a
+                    href="https://maps.google.com/?q=2711+NW+17th+Ave+Miami+FL+33142"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 text-xs font-barlow font-bold uppercase tracking-wider text-accent bg-canvas/85 backdrop-blur-sm border border-accent/30 px-3.5 py-1.5 rounded-full hover:bg-accent hover:text-white transition-all shadow"
+                  >
+                    Open in Google Maps →
+                  </a>
                 </div>
               </div>
 

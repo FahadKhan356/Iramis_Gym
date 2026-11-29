@@ -46,24 +46,29 @@ export const Gym: React.FC = () => {
               </div>
             </div>
             <div className="relative">
-              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle overflow-hidden relative shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)]">
+              <div className="aspect-[4/3] bg-surface-low rounded-2xl border border-accent/30 overflow-hidden relative shadow-[0_24px_48px_-12px_rgba(0,0,0,0.85)]">
                 <img
                   ref={heroImgRef}
-                  src={gymImages.gymHero}
-                  alt="Iramis Gym training equipment"
-                  className="w-full h-[120%] -top-[10%] object-cover will-change-transform"
+                  src={gymImages.realIramisGym}
+                  alt="Iramis Gym real Miami training floor"
+                  className="w-full h-[120%] -top-[10%] object-cover contrast-[1.08] brightness-[0.88] saturate-[1.1] will-change-transform"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/25 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <Badge variant="orange" className="bg-canvas/85 backdrop-blur-md shadow">
+                    ORIGINAL MIAMI IRON
+                  </Badge>
+                </div>
                 <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                   <div>
                     <p className="text-text-primary text-body-sm font-inter font-semibold">Iramis Gym Miami</p>
                     <p className="text-accent text-label-caps font-barlow font-bold uppercase tracking-widest mt-0.5">
-                      2711 NW 17TH AVE
+                      2711 NW 17TH AVE · MIAMI, FL
                     </p>
                   </div>
                 </div>
               </div>
-              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-3 -right-3 w-28 h-28 bg-accent/15 rounded-full blur-2xl pointer-events-none" />
             </div>
           </div>
         </div>
@@ -131,24 +136,35 @@ export const Gym: React.FC = () => {
         </div>
       </section>
 
-      {/* Photo Gallery placeholders */}
+      {/* Photo Gallery with Real Iramis Gym & Facility Spaces */}
       <section className="section-pad">
         <div className="container-max">
-          <SectionTitle className="mb-10">THE SPACE</SectionTitle>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[...Array(8)].map((_, i) => (
+          <SectionTitle subtitle="Warehouse Iron & Community" className="mb-10">THE SPACE</SectionTitle>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {gymImages.facilities.map((facility, i) => (
               <div
                 key={i}
-                className={`bg-surface-low rounded-lg border border-border-subtle flex items-center justify-center ${
-                  i === 0 ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square'
+                className={`group relative rounded-xl border border-border-subtle overflow-hidden shadow-lg bg-surface-low transition-all duration-300 hover:border-accent/50 ${
+                  i === 0 ? 'sm:col-span-2 sm:row-span-2 aspect-[4/3] sm:aspect-auto' : 'aspect-[4/3]'
                 }`}
               >
-                <div className="text-center p-4">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A8ACB3" strokeWidth="1.5" className="mx-auto">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
-                    <polyline points="21 15 16 10 5 21"/>
-                  </svg>
-                  <p className="text-text-muted text-body-sm font-inter mt-2 text-xs">Photo {i + 1}</p>
+                <img
+                  src={facility.img}
+                  alt={facility.title}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108 contrast-[1.05] brightness-[0.88]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/25 to-transparent pointer-events-none" />
+                <div className="absolute top-3 left-3">
+                  {i === 0 && (
+                    <Badge variant="orange" className="bg-canvas/85 backdrop-blur-md shadow">
+                      AUTHENTIC IRAMIS GYM
+                    </Badge>
+                  )}
+                </div>
+                <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                  <p className="font-barlow font-bold uppercase text-text-primary text-sm sm:text-base tracking-wider drop-shadow">
+                    {facility.title}
+                  </p>
                 </div>
               </div>
             ))}

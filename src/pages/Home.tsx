@@ -182,26 +182,64 @@ export const Home: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* Visual gym floor photo with parallax */}
-            <div className="relative">
-              <div className="aspect-[4/3] bg-surface-low rounded-xl border border-border-subtle overflow-hidden relative shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)]">
+            {/* Visual gym floor photo with premium overlay & parallax */}
+            <div className="relative group">
+              <div className="aspect-[4/3] rounded-2xl border border-accent/40 overflow-hidden relative shadow-[0_24px_60px_-15px_rgba(255,90,31,0.22),0_12px_28px_rgba(0,0,0,0.85)] bg-surface-low">
+                {/* Real Iramis Gym Photo */}
                 <img
                   ref={aboutImgRef}
-                  src={gymImages.aboutFloor}
-                  alt="Iramis Gym Miami facility"
-                  className="w-full h-[120%] -top-[10%] object-cover will-change-transform"
+                  src={gymImages.realIramisGym}
+                  alt="Iramis Gym Miami real training floor"
+                  className="w-full h-[125%] -top-[12%] object-cover contrast-[1.08] brightness-[0.85] saturate-[1.12] transition-transform duration-700 group-hover:scale-105 will-change-transform"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/20 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+
+                {/* Multi-layer premium overlay & atmospheric gradients */}
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 45%, transparent 30%, rgba(15,16,18,0.55) 75%, rgba(15,16,18,0.95) 100%)',
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-canvas/40 via-transparent to-accent/10 pointer-events-none" />
+
+                {/* Top badges */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-barlow font-bold uppercase tracking-wider bg-canvas/85 backdrop-blur-md border border-accent/40 text-accent shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-accent animate-ping" />
+                    REAL MIAMI FACILITY
+                  </span>
+                  <Badge variant="muted" className="bg-canvas/85 backdrop-blur-md border-border-subtle text-text-primary text-xs">
+                    2711 NW 17TH AVE
+                  </Badge>
+                </div>
+
+                {/* Bottom caption overlay */}
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between pointer-events-none">
                   <div>
-                    <p className="text-text-primary text-body-sm font-inter font-semibold">Iramis Gym Miami</p>
-                    <p className="text-accent text-body-sm font-barlow font-bold uppercase tracking-widest mt-0.5">{t.about.since}</p>
+                    <span className="text-[11px] font-barlow uppercase tracking-[0.25em] text-accent block font-bold mb-0.5">
+                      {t.about.since}
+                    </span>
+                    <p className="text-text-primary text-lg font-barlow font-bold uppercase tracking-wider leading-none drop-shadow">
+                      Iramis Gym Miami
+                    </p>
+                    <p className="text-text-muted text-xs font-inter mt-1 drop-shadow">
+                      Authentic iron warehouse · No shortcuts, pure results
+                    </p>
                   </div>
-                  <Badge variant="orange">2711 NW 17TH AVE</Badge>
+                  <div className="hidden sm:flex flex-col items-end">
+                    <div className="flex items-center gap-1 text-accent font-barlow font-bold text-sm">
+                      ★★★★★
+                    </div>
+                    <span className="text-[11px] text-text-muted font-inter">4.9 on Google (169 reviews)</span>
+                  </div>
                 </div>
               </div>
-              {/* Accent corner */}
-              <div className="absolute -top-2 -right-2 w-24 h-24 bg-accent/10 rounded-full blur-2xl pointer-events-none" />
+
+              {/* Atmospheric orange glow behind card */}
+              <div className="absolute -top-4 -right-4 w-36 h-36 bg-accent/15 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-4 -left-4 w-36 h-36 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
             </div>
           </div>
         </div>
@@ -222,6 +260,7 @@ export const Home: React.FC = () => {
               {
                 type: t.classes.filterAerobics,
                 icon: '🏃',
+                image: gymImages.classes.aerobics,
                 desc: 'High-energy group sessions for all levels.',
                 days: 'Mon–Fri & Sun',
                 badge: 'orange' as const,
@@ -229,6 +268,7 @@ export const Home: React.FC = () => {
               {
                 type: t.classes.filterPersonal,
                 icon: '💪',
+                image: gymImages.classes['personal-training'],
                 desc: 'One-on-one sessions with certified trainers.',
                 days: 'Mon–Fri',
                 badge: 'muted' as const,
@@ -236,18 +276,31 @@ export const Home: React.FC = () => {
               {
                 type: t.classes.filterBootCamp,
                 icon: '⚡',
+                image: gymImages.classes['boot-camp'],
                 desc: 'Signature outdoor Boot Camp at 8:00 AM.',
                 days: 'Saturday',
                 badge: 'green' as const,
               },
             ].map((cls) => (
-              <Card key={cls.type} hover className="p-6">
-                <div className="text-3xl mb-4">{cls.icon}</div>
-                <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-2">{cls.type}</h3>
-                <p className="text-text-muted text-body-sm font-inter mb-4">{cls.desc}</p>
-                <div className="flex items-center justify-between">
-                  <Badge variant={cls.badge}>{cls.days}</Badge>
-                  <Link to="/classes" className="text-accent text-body-sm font-inter hover:underline">
+              <Card key={cls.type} hover className="overflow-hidden flex flex-col justify-between p-6">
+                <div>
+                  <div className="relative h-44 -mx-6 -mt-6 mb-5 overflow-hidden">
+                    <img
+                      src={cls.image}
+                      alt={cls.type}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                    <div className="absolute top-3 left-3">
+                      <Badge variant={cls.badge}>{cls.days}</Badge>
+                    </div>
+                  </div>
+                  <h3 className="font-barlow font-bold uppercase text-headline-sm text-text-primary mb-2">{cls.type}</h3>
+                  <p className="text-text-muted text-body-sm font-inter mb-4">{cls.desc}</p>
+                </div>
+                <div className="flex items-center justify-between pt-4 border-t border-border-subtle/50">
+                  <span className="text-text-muted text-xs font-inter uppercase tracking-wider">{cls.days}</span>
+                  <Link to="/classes" className="text-accent text-body-sm font-inter font-medium hover:underline">
                     {t.common.learnMore} →
                   </Link>
                 </div>
@@ -414,18 +467,31 @@ export const Home: React.FC = () => {
         <div className="container-max">
           <SectionTitle subtitle={t.about.address} className="mb-8">{t.visit.title}</SectionTitle>
 
-          {/* Map placeholder */}
-          <div className="aspect-video max-h-96 bg-surface-low rounded-xl border border-border-subtle flex items-center justify-center mb-8">
-            <div className="text-center">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="1.5" className="mx-auto mb-4">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-              </svg>
-              <p className="font-barlow font-bold uppercase text-label-caps text-text-muted tracking-widest">2711 NW 17th Ave, Miami, FL 33142</p>
+          {/* Facility Preview & Map Location */}
+          <div className="relative aspect-video max-h-96 rounded-2xl overflow-hidden border border-border-subtle group shadow-xl mb-8 bg-surface-low">
+            <img
+              src={gymImages.realIramisGym}
+              alt="Iramis Gym location at 2711 NW 17th Ave, Miami, FL"
+              className="w-full h-full object-cover contrast-[1.05] brightness-[0.72] transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <div className="w-14 h-14 rounded-full bg-accent/20 border-2 border-accent flex items-center justify-center mb-3 shadow-[0_0_24px_rgba(255,90,31,0.45)]">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF5A1F" strokeWidth="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <p className="font-barlow font-bold uppercase text-text-primary text-lg tracking-wider drop-shadow">
+                2711 NW 17th Ave, Miami, FL 33142
+              </p>
+              <p className="text-text-muted text-xs font-inter mt-0.5 drop-shadow">
+                Aerobics · Personal Training · Saturday Boot Camp 8:00 AM · Closes 10:30 PM
+              </p>
               <a
                 href="https://maps.google.com/?q=2711+NW+17th+Ave+Miami+FL+33142"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent text-body-sm font-inter hover:underline mt-2 block"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-barlow font-bold uppercase tracking-wider text-accent bg-canvas/85 backdrop-blur-sm border border-accent/30 px-4 py-2 rounded-full hover:bg-accent hover:text-white transition-all shadow-md"
               >
                 Open in Google Maps →
               </a>
